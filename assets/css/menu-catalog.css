@@ -1133,3 +1133,31 @@
 [data-cat].is-hidden {
   display: none !important;
 }
+
+/* Centered Dessert Cards in All Section (Coconut Flan & Tomate de Árbol Cheesecake) */
+@media (min-width: 1025px) {
+  .mc-cards-grid {
+    grid-template-columns: repeat(6, 1fr) !important;
+  }
+  .mc-cards-grid .mc-dish-card {
+    grid-column: span 2 !important;
+  }
+  .mc-cards-grid .mc-dish-card:has(img[src*="coconut-flan"]) {
+    grid-column: 2 / span 2 !important;
+  }
+  .mc-cards-grid .mc-dish-card:has(img[src*="tomate-de-arbol-cheesecake"]) {
+    grid-column: 4 / span 2 !important;
+  }
+}
+@media (max-width: 767px) {
+  .mc-cards-grid .mc-dish-card:has(img[src*="coconut-flan"]),
+  .mc-cards-grid .mc-dish-card:has(img[src*="tomate-de-arbol-cheesecake"]) {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+/* Cerveza Club Verde: Strict uncropped display */
+.mc-dish-card:has(img[src*="cerveza-club-verde"]) .mc-card-media img {
+  object-fit: contain !important;
+  object-position: center !important;
+}
