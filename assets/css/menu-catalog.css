@@ -1158,6 +1158,23 @@
 
 /* Cerveza Club Verde: Strict uncropped display */
 .mc-dish-card:has(img[src*="cerveza-club-verde"]) .mc-card-media img {
-  object-fit: contain !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+/* Specific Card Edge-to-Edge Image Fits */
+.mc-dish-card:has(img[src*="cerveza-club-verde"]) .mc-card-media img,
+.mc-dish-card:has(img[src*="cerveza-club-verde"]) .mc-card-media picture img {
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+.mc-dish-card:has(img[src*="pollo-asado-con-arroz-y-menestra"]) .mc-card-media img,
+.mc-dish-card:has(img[src*="pollo-asado-con-arroz-y-menestra"]) .mc-card-media picture img,
+.mc-dish-card:has(img[src*="chuleta-de-cerdo-con-arroz-y-menestra"]) .mc-card-media img,
+.mc-dish-card:has(img[src*="chuleta-de-cerdo-con-arroz-y-menestra"]) .mc-card-media picture img,
+.mc-dish-card:has(img[src*="parrillada-de-carnes-para-compartir"]) .mc-card-media img,
+.mc-dish-card:has(img[src*="parrillada-de-carnes-para-compartir"]) .mc-card-media picture img {
+  object-fit: cover !important;
   object-position: center !important;
 }
