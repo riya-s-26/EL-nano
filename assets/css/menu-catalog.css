@@ -1174,6 +1174,8 @@
 }
 
 /* Dessert Cards (Coconut Flan & Tomate de Árbol Cheesecake): Zero cropping, zero top/bottom gaps */
+#menu-catalog-main .mc-dish-card:has(img[src*="coconut-flan"]) .mc-card-media,
+#menu-catalog-main .mc-dish-card:has(img[src*="tomate-de-arbol-cheesecake"]) .mc-card-media,
 .mc-dish-card:has(img[src*="coconut-flan"]) .mc-card-media,
 .mc-dish-card:has(img[src*="tomate-de-arbol-cheesecake"]) .mc-card-media {
   aspect-ratio: 760 / 600 !important;
