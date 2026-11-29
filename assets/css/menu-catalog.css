@@ -1172,3 +1172,38 @@
   object-fit: cover !important;
   object-position: center !important;
 }
+
+/* Dessert Cards (Coconut Flan & Tomate de Árbol Cheesecake): Zero cropping, centered contain */
+.mc-dish-card:has(img[src*="coconut-flan"]) .mc-card-media,
+.mc-dish-card:has(img[src*="tomate-de-arbol-cheesecake"]) .mc-card-media {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  background-color: #eae4d5 !important;
+}
+
+.mc-dish-card:has(img[src*="coconut-flan"]) .mc-card-media picture,
+.mc-dish-card:has(img[src*="tomate-de-arbol-cheesecake"]) .mc-card-media picture {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.mc-dish-card:has(img[src*="coconut-flan"]) .mc-card-media img,
+.mc-dish-card:has(img[src*="coconut-flan"]) .mc-card-media picture img,
+.mc-dish-card:has(img[src*="coconut-flan"]):hover .mc-card-media img,
+.mc-dish-card:has(img[src*="coconut-flan"]):hover .mc-card-media picture img,
+.mc-dish-card:has(img[src*="tomate-de-arbol-cheesecake"]) .mc-card-media img,
+.mc-dish-card:has(img[src*="tomate-de-arbol-cheesecake"]) .mc-card-media picture img,
+.mc-dish-card:has(img[src*="tomate-de-arbol-cheesecake"]):hover .mc-card-media img,
+.mc-dish-card:has(img[src*="tomate-de-arbol-cheesecake"]):hover .mc-card-media picture img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  display: block !important;
+  transform: none !important;
+}
