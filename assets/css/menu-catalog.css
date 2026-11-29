@@ -1173,9 +1173,11 @@
   object-position: center !important;
 }
 
-/* Dessert Cards (Coconut Flan & Tomate de Árbol Cheesecake): Zero cropping, centered contain */
+/* Dessert Cards (Coconut Flan & Tomate de Árbol Cheesecake): Zero cropping, zero top/bottom gaps */
 .mc-dish-card:has(img[src*="coconut-flan"]) .mc-card-media,
 .mc-dish-card:has(img[src*="tomate-de-arbol-cheesecake"]) .mc-card-media {
+  aspect-ratio: 760 / 600 !important;
+  height: auto !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
