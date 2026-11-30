@@ -16,7 +16,7 @@
       title_es: 'Los Sabores del Ecuador, Servidos con el Corazón',
       author_en: 'El Ñaño Culinary Team • 5 min read',
       author_es: 'Equipo Culinario El Ñaño • 5 min de lectura',
-      img: 'assets/img/pics from clients/Churrasco ecuatoriano.jpg',
+      img: 'assets/img/pics from clients/Churrasco ecuatoriano.webp',
       quote_en: '“In Ecuador, food is never just food—it is a family reunion on every plate, a celebration of heritage that speaks to the soul.”',
       quote_es: '“En Ecuador, la comida nunca es solo comida: es un reencuentro familiar en cada plato, una celebración de nuestras raíces que habla al corazón.”',
       text_en: [
@@ -37,7 +37,7 @@
       title_es: 'Un Sabor del Ecuador: Platos Tradicionales por Descubrir',
       author_en: 'Gastronomy Chronicles • 4 min read',
       author_es: 'Crónicas Gastronómicas • 4 min de lectura',
-      img: 'assets/img/pics from clients/Ceviche Mixto.jpeg',
+      img: 'assets/img/pics from clients/Ceviche Mixto.webp',
       quote_en: '“Fresh citrus, tender seafood, and crunchy toasted chulpi—coastal Ecuadorian ceviche is unlike any other in the world.”',
       quote_es: '“Cítricos frescos, mariscos en su punto y maíz tostado crocante: el ceviche costeño del Ecuador es único en el mundo.”',
       text_en: [
@@ -58,7 +58,7 @@
       title_es: 'La Historia Detrás del Encebollado Ecuatoriano',
       author_en: 'Culinary Heritage • 4 min read',
       author_es: 'Patrimonio Culinario • 4 min de lectura',
-      img: 'assets/img/pics from clients/Encebollado mixto.jpg',
+      img: 'assets/img/pics from clients/Encebollado mixto.webp',
       quote_en: '“Encebollado is more than soup—it is the soul of Ecuadorian coastal identity and the ultimate comfort food.”',
       quote_es: '“El encebollado es más que una sopa: es el alma de la identidad costeña ecuatoriana y el plato reconfortante por excelencia.”',
       text_en: [
@@ -79,7 +79,7 @@
       title_es: 'Yuca, Plátano y Más: Los Ingredientes de la Cocina Ecuatoriana',
       author_en: 'Market & Roots • 3 min read',
       author_es: 'Mercado y Raíces • 3 min de lectura',
-      img: 'assets/img/menu/maduros-con-queso.jpg',
+      img: 'assets/img/menu/maduros-con-queso.webp',
       quote_en: '“From green and savory to ripe and caramelized, the plantain is the versatile foundation of the Ecuadorian pantry.”',
       quote_es: '“Desde verde y crocante hasta maduro y caramelizado, el plátano es el pilar más noble de la despensa ecuatoriana.”',
       text_en: [
@@ -100,7 +100,7 @@
       title_es: 'Trayendo el Sabor del Ecuador a Coral Gables',
       author_en: 'The El Ñaño Journey • 5 min read',
       author_es: 'La Trayectoria El Ñaño • 5 min de lectura',
-      img: 'assets/img/pics from clients/SIN PERSONAS.png',
+      img: 'assets/img/pics from clients/SIN PERSONAS.webp',
       quote_en: '“Miracle Mile is historic, elegant, and vibrant—the perfect home for an Ecuadorian culinary experience crafted with warmth and pride.”',
       quote_es: '“Miracle Mile es histórica, elegante y acogedora: el hogar ideal para una experiencia culinaria ecuatoriana hecha con orgullo y calidez.”',
       text_en: [
@@ -121,7 +121,7 @@
       title_es: 'La Alegría de Compartir la Mesa',
       author_en: 'Table Stories • 3 min read',
       author_es: 'Historias de Sobremesa • 3 min de lectura',
-      img: 'assets/img/pics from clients/a-table-outside.jpg',
+      img: 'assets/img/pics from clients/a-table-outside.webp',
       quote_en: '“A meal shared with good friends is not measured in minutes, but in laughter, memories, and shared platters.”',
       quote_es: '“Una comida compartida con buenos amigos no se mide en minutos, sino en risas, recuerdos y platos que se pasan de mano en mano.”',
       text_en: [
@@ -142,7 +142,7 @@
       title_es: 'Descubra la Inspiración de las Bebidas Ecuatorianas',
       author_en: 'Craft & Spirits • 4 min read',
       author_es: 'Coctelería y Tradición • 4 min de lectura',
-      img: 'assets/img/menu/vaso-de-jugo.jpg',
+      img: 'assets/img/menu/vaso-de-jugo.webp',
       quote_en: '“From refreshing tropical passion fruit to spiced warm canelazo, our drinks celebrate Ecuador’s rich terroir.”',
       quote_es: '“Desde el maracuyá más refrescante hasta el canelazo especiado, nuestras bebidas rinden tributo a la riqueza del trópico y los Andes.”',
       text_en: [
@@ -226,6 +226,8 @@
       if (quoteEl) quoteEl.textContent = isEs ? story.quote_es : story.quote_en;
 
       if (figureEl) {
+        figureEl.loading = 'lazy';
+        figureEl.decoding = 'async';
         figureEl.src = story.img;
         figureEl.alt = isEs ? story.title_es : story.title_en;
       }

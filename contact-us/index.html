@@ -376,9 +376,9 @@
   </footer>
 
   <!-- Leaflet Interactive Map Script -->
-  <script src="../assets/vendor/leaflet/leaflet.js"></script>
+  <script src="../assets/vendor/leaflet/leaflet.js" defer></script>
   <script>
-    (function initContactInteractiveMap() {
+    document.addEventListener('DOMContentLoaded', function initContactInteractiveMap() {
       var mapEl = document.getElementById('contact-map');
       if (!mapEl || typeof L === 'undefined') return;
 
@@ -425,7 +425,7 @@
           window.open('https://www.google.com/maps/search/?api=1&query=El+%C3%91a%C3%B1o+339+Miracle+Mile+Coral+Gables+FL+33134', '_blank', 'noopener');
         });
       }
-    })();
+    });
   </script>
 
   <script src="../assets/js/translations.js?v=7.0" defer></script>
