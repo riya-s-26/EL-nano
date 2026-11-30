@@ -1363,6 +1363,101 @@
 
   <script src="../assets/js/translations.js?v=6.6" defer></script>
   <script src="../assets/js/main.js?v=6.1" defer></script>
+
+  <!-- Progressive Image Preloader & Viewport Anticipation -->
+  <script>
+    (function () {
+      if (!('IntersectionObserver' in window)) return;
+
+      var triggered = new WeakSet();
+
+      function preloadImg(img) {
+        if (!img || triggered.has(img)) return;
+        triggered.add(img);
+
+        // Switch to eager loading so browser requests the image immediately
+        if (img.getAttribute('loading') === 'lazy') {
+          img.removeAttribute('loading');
+          img.loading = 'eager';
+        }
+
+        // Pre-decode off the main thread so image is ready to paint when scrolled into view
+        if (img.decode) {
+          img.decode().catch(function () {});
+        }
+      }
+
+      function preloadSection(el) {
+        if (!el) return;
+        var imgs = el.querySelectorAll('img');
+        for (var i = 0; i < imgs.length; i++) {
+          preloadImg(imgs[i]);
+        }
+      }
+
+      // 1. Observe sections and cards with a generous 1800px rootMargin so upcoming sections load well before arrival
+      var sectionObserver = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            observer.unobserve(entry.target);
+            preloadSection(entry.target);
+          }
+        });
+      }, {
+        rootMargin: '1800px 0px 1800px 0px',
+        threshold: 0
+      });
+
+      var sections = document.querySelectorAll('main section, .exp-card, .dish-card, .atmo-card, .dish');
+      for (var s = 0; s < sections.length; s++) {
+        sectionObserver.observe(sections[s]);
+      }
+
+      // 2. Progressive idle preloading for subsequent sections during browser idle time
+      function startIdlePreload() {
+        var allImgs = Array.prototype.slice.call(document.querySelectorAll('main img'));
+        var idx = 0;
+
+        function queueNext() {
+          if (idx >= allImgs.length) return;
+          var img = allImgs[idx++];
+          if (!triggered.has(img)) {
+            preloadImg(img);
+          }
+          if ('requestIdleCallback' in window) {
+            requestIdleCallback(queueNext, { timeout: 600 });
+          } else {
+            setTimeout(queueNext, 120);
+          }
+        }
+
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(queueNext, { timeout: 1200 });
+        } else {
+          setTimeout(queueNext, 400);
+        }
+      }
+
+      if (document.readyState === 'complete') {
+        startIdlePreload();
+      } else {
+        window.addEventListener('load', startIdlePreload, { once: true });
+      }
+
+      // 3. When category tabs in the menu are clicked, immediately preload active card images
+      var tabs = document.querySelectorAll('.menu-tab-btn');
+      for (var t = 0; t < tabs.length; t++) {
+        tabs[t].addEventListener('click', function () {
+          setTimeout(function () {
+            var active = document.querySelectorAll('.menu-card:not([style*="display: none"]) img');
+            for (var a = 0; a < active.length; a++) {
+              preloadImg(active[a]);
+            }
+          }, 40);
+        });
+      }
+    })();
+  </script>
 </body>
 
 </html>
