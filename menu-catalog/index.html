@@ -20,7 +20,7 @@
   <link rel="icon" href="../assets/logo/el-nano-miami-green.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/PaytoneOne.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/Lexend.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="../assets/img/pics from clients/Vibrant Communal Feast Flat Lay.webp" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="image" href="../assets/img/pics%20from%20clients/Vibrant%20Communal%20Feast%20Flat%20Lay.webp" type="image/webp" fetchpriority="high">
 
   <link rel="stylesheet" href="../assets/css/style.css?v=13.0">
   <link rel="stylesheet" href="../assets/css/menu-catalog.css?v=2.0">
@@ -36,7 +36,7 @@
   <header class="site-header" id="top">
     <div class="bar">
       <a class="brand" href="../home/" aria-label="El Ñaño Miami, Home">
-        <img src="../assets/logo/el-nano-miami-yellow.svg" alt="El Ñaño Miami" width="609" height="308">
+        <img src="../assets/logo/el-nano-miami-yellow.svg" alt="El Ñaño Miami" width="609" height="308" decoding="async">
       </a>
       <nav class="nav" aria-label="Primary Navigation">
         <a href="../home/" data-i18n="nav_home">Home</a>
@@ -1509,7 +1509,7 @@
       <div class="foot-top">
         <!-- Column 1: Brand -->
         <div class="foot-col foot-brand">
-          <img src="../assets/logo/el-nano-miami-yellow.svg" alt="El Ñaño Miami" width="609" height="308">
+          <img src="../assets/logo/el-nano-miami-yellow.svg" alt="El Ñaño Miami" width="609" height="308" loading="lazy" decoding="async">
           <p data-i18n="foot_brand_desc">Coastal Ecuadorian cooking, craft cocktails, and authentic Latin hospitality since 2001. Now open on historic Miracle Mile.</p>
         </div>
 
@@ -1558,5 +1558,109 @@
   <script src="../assets/js/translations.js?v=2.0" defer></script>
   <script src="../assets/js/main.js?v=13.0" defer></script>
   <script src="../assets/js/menu-catalog.js?v=2.0" defer></script>
+
+  <!-- Progressive Image Preloader & Viewport Anticipation -->
+  <script>
+    (function () {
+      if (!('IntersectionObserver' in window)) return;
+
+      var triggered = new WeakSet();
+
+      function preloadImg(img) {
+        if (!img || triggered.has(img)) return;
+        triggered.add(img);
+
+        // Switch to eager loading so browser requests the image immediately
+        if (img.getAttribute('loading') === 'lazy') {
+          img.removeAttribute('loading');
+          img.loading = 'eager';
+        }
+
+        // Pre-decode off the main thread so image is ready to paint when scrolled into view
+        if (img.decode) {
+          img.decode().catch(function () {});
+        }
+      }
+
+      function preloadContainer(el) {
+        if (!el) return;
+        var imgs = el.querySelectorAll('img');
+        for (var i = 0; i < imgs.length; i++) {
+          preloadImg(imgs[i]);
+        }
+      }
+
+      // 1. Observe sections and cards with a generous 1600px rootMargin so upcoming dishes load well before arrival
+      var cardObserver = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            observer.unobserve(entry.target);
+            if (entry.target.tagName === 'IMG') {
+              preloadImg(entry.target);
+            } else {
+              preloadContainer(entry.target);
+            }
+          }
+        });
+      }, {
+        rootMargin: '1600px 0px 1600px 0px',
+        threshold: 0
+      });
+
+      var targets = document.querySelectorAll('main section, .mc-dish-card, .mc-signature-card, .mc-drink-card');
+      for (var s = 0; s < targets.length; s++) {
+        cardObserver.observe(targets[s]);
+      }
+
+      // 2. Progressive idle preloading for remaining catalog dishes during browser idle time
+      function startIdlePreload() {
+        var allImgs = Array.prototype.slice.call(document.querySelectorAll('main img'));
+        var idx = 0;
+
+        function queueNext() {
+          if (idx >= allImgs.length) return;
+          var img = allImgs[idx++];
+          if (!triggered.has(img)) {
+            if (!img.getAttribute('fetchpriority')) {
+              img.fetchPriority = 'low';
+            }
+            preloadImg(img);
+          }
+          if ('requestIdleCallback' in window) {
+            requestIdleCallback(queueNext, { timeout: 600 });
+          } else {
+            setTimeout(queueNext, 120);
+          }
+        }
+
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(queueNext, { timeout: 1200 });
+        } else {
+          setTimeout(queueNext, 400);
+        }
+      }
+
+      if (document.readyState === 'complete') {
+        startIdlePreload();
+      } else {
+        window.addEventListener('load', startIdlePreload, { once: true });
+      }
+
+      // 3. When category pills or filter buttons are clicked, immediately preload active card images
+      function triggerActiveCategory() {
+        setTimeout(function () {
+          var active = document.querySelectorAll('.mc-dish-card:not(.is-hidden) img');
+          for (var a = 0; a < active.length; a++) {
+            preloadImg(active[a]);
+          }
+        }, 30);
+      }
+
+      var pills = document.querySelectorAll('.mc-cat-pill, #mc-filter-all-btn, #mc-sig-discover-btn, #mc-filter-drinks-btn');
+      for (var p = 0; p < pills.length; p++) {
+        pills[p].addEventListener('click', triggerActiveCategory);
+      }
+    })();
+  </script>
 </body>
 </html>
