@@ -1585,26 +1585,55 @@
         }
       }
 
-      // 1. Anticipation Observer: Observe each individual card with a 1000px rootMargin ahead of scroll
-      // This loads upcoming cards 1000px ahead of the user, preventing connection pool exhaustion
-      var cardObserver = new IntersectionObserver(function (entries, observer) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            observer.unobserve(entry.target);
-            preloadCard(entry.target);
-          }
-        });
-      }, {
-        rootMargin: '1000px 0px 1000px 0px',
-        threshold: 0
-      });
-
-      var cards = document.querySelectorAll('.mc-dish-card, .mc-signature-card, .mc-drink-card');
-      for (var s = 0; s < cards.length; s++) {
-        cardObserver.observe(cards[s]);
+      // Priority 1: Row 1 cards (visible or adjacent to fold) start downloading immediately
+      var initialCards = document.querySelectorAll('.mc-dish-card[data-featured="true"]');
+      for (var f = 0; f < Math.min(initialCards.length, 3); f++) {
+        preloadCard(initialCards[f]);
       }
 
-      // 2. When category pills or filter buttons are clicked, immediately preload cards in that active category
+      // Priority 2: Staged Anticipation Observer
+      // On initial load (scrollY == 0), observe with 300px margin so below-the-fold cards (Row 2+)
+      // do not congest the network while Hero and Row 1 are completing.
+      // Once the user begins scrolling, expand to 1000px lookahead to cleanly anticipate upcoming cards.
+      var cardObserver = null;
+      var cards = document.querySelectorAll('.mc-dish-card, .mc-signature-card, .mc-drink-card');
+
+      function initObserver(margin) {
+        if (cardObserver) cardObserver.disconnect();
+        cardObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              observer.unobserve(entry.target);
+              preloadCard(entry.target);
+            }
+          });
+        }, {
+          rootMargin: margin,
+          threshold: 0
+        });
+
+        for (var s = 0; s < cards.length; s++) {
+          cardObserver.observe(cards[s]);
+        }
+      }
+
+      // Start with tight margin if at page top
+      var isAtTop = (window.scrollY || window.pageYOffset || 0) < 50;
+      initObserver(isAtTop ? '300px 0px 300px 0px' : '1000px 0px 800px 0px');
+
+      if (isAtTop) {
+        var onScrollActivate = function () {
+          window.removeEventListener('scroll', onScrollActivate);
+          initObserver('1000px 0px 800px 0px');
+        };
+        window.addEventListener('scroll', onScrollActivate, { passive: true, once: true });
+        // Fallback: expand after 1.8s once hero has finished downloading
+        setTimeout(function () {
+          initObserver('1000px 0px 800px 0px');
+        }, 1800);
+      }
+
+      // Category filter preloading
       function onCategorySelect() {
         setTimeout(function () {
           var visibleCards = document.querySelectorAll('.mc-dish-card:not(.is-hidden)');
@@ -1619,6 +1648,7 @@
       for (var p = 0; p < pills.length; p++) {
         pills[p].addEventListener('click', onCategorySelect);
       }
+      window.addEventListener('hashchange', onCategorySelect);
     })();
   </script>
 </body>
