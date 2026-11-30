@@ -201,7 +201,7 @@
 
         <article class="mc-dish-card has-photo" data-cat="ceviches" data-orig-cat="ceviches" data-featured="true">
           <div class="mc-card-media">
-              <picture><source srcset="../assets/img/menu/ceviche-de-pescado.webp" type="image/webp"><img src="../assets/img/menu/ceviche-de-pescado.jpg" alt="Ceviche de pescado at El Ñaño Miami" width="600" height="400" decoding="async" loading="lazy"></picture>
+              <picture><source srcset="../assets/img/menu/ceviche-de-pescado.webp" type="image/webp"><img src="../assets/img/menu/ceviche-de-pescado.jpg" alt="Ceviche de pescado at El Ñaño Miami" width="600" height="400" decoding="async" loading="eager"></picture>
               
             </div>
           <div class="mc-card-body">
@@ -216,7 +216,7 @@
 
         <article id="clasicos" class="mc-dish-card has-photo" data-cat="clasicos" data-orig-cat="clasicos" data-featured="true">
           <div class="mc-card-media">
-              <picture><source srcset="../assets/img/menu/encebollado.webp" type="image/webp"><img src="../assets/img/menu/encebollado.jpg" alt="Encebollado at El Ñaño Miami" width="600" height="400" decoding="async" loading="lazy"></picture>
+              <picture><source srcset="../assets/img/menu/encebollado.webp" type="image/webp"><img src="../assets/img/menu/encebollado.jpg" alt="Encebollado at El Ñaño Miami" width="600" height="400" decoding="async" loading="eager"></picture>
               
             </div>
           <div class="mc-card-body">
@@ -231,7 +231,7 @@
 
         <article class="mc-dish-card has-photo" data-cat="clasicos" data-orig-cat="clasicos" data-featured="true">
           <div class="mc-card-media">
-              <picture><source srcset="../assets/img/menu/guatita.webp" type="image/webp"><img src="../assets/img/menu/guatita.jpg" alt="Guatita at El Ñaño Miami" width="600" height="400" decoding="async" loading="lazy"></picture>
+              <picture><source srcset="../assets/img/menu/guatita.webp" type="image/webp"><img src="../assets/img/menu/guatita.jpg" alt="Guatita at El Ñaño Miami" width="600" height="400" decoding="async" loading="eager"></picture>
               
             </div>
           <div class="mc-card-body">
@@ -1566,99 +1566,58 @@
 
       var triggered = new WeakSet();
 
-      function preloadImg(img) {
+      function preloadCard(card) {
+        if (!card) return;
+        var img = card.querySelector('img');
         if (!img || triggered.has(img)) return;
         triggered.add(img);
 
-        // Switch to eager loading so browser requests the image immediately
+        // Switch to eager loading and high priority for approaching card
         if (img.getAttribute('loading') === 'lazy') {
           img.removeAttribute('loading');
           img.loading = 'eager';
         }
+        img.fetchPriority = 'high';
 
-        // Pre-decode off the main thread so image is ready to paint when scrolled into view
+        // Pre-decode off the main thread so image is ready when scrolled into view
         if (img.decode) {
           img.decode().catch(function () {});
         }
       }
 
-      function preloadContainer(el) {
-        if (!el) return;
-        var imgs = el.querySelectorAll('img');
-        for (var i = 0; i < imgs.length; i++) {
-          preloadImg(imgs[i]);
-        }
-      }
-
-      // 1. Observe sections and cards with a generous 1600px rootMargin so upcoming dishes load well before arrival
+      // 1. Anticipation Observer: Observe each individual card with a 1000px rootMargin ahead of scroll
+      // This loads upcoming cards 1000px ahead of the user, preventing connection pool exhaustion
       var cardObserver = new IntersectionObserver(function (entries, observer) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
             observer.unobserve(entry.target);
-            if (entry.target.tagName === 'IMG') {
-              preloadImg(entry.target);
-            } else {
-              preloadContainer(entry.target);
-            }
+            preloadCard(entry.target);
           }
         });
       }, {
-        rootMargin: '1600px 0px 1600px 0px',
+        rootMargin: '1000px 0px 1000px 0px',
         threshold: 0
       });
 
-      var targets = document.querySelectorAll('main section, .mc-dish-card, .mc-signature-card, .mc-drink-card');
-      for (var s = 0; s < targets.length; s++) {
-        cardObserver.observe(targets[s]);
+      var cards = document.querySelectorAll('.mc-dish-card, .mc-signature-card, .mc-drink-card');
+      for (var s = 0; s < cards.length; s++) {
+        cardObserver.observe(cards[s]);
       }
 
-      // 2. Progressive idle preloading for remaining catalog dishes during browser idle time
-      function startIdlePreload() {
-        var allImgs = Array.prototype.slice.call(document.querySelectorAll('main img'));
-        var idx = 0;
-
-        function queueNext() {
-          if (idx >= allImgs.length) return;
-          var img = allImgs[idx++];
-          if (!triggered.has(img)) {
-            if (!img.getAttribute('fetchpriority')) {
-              img.fetchPriority = 'low';
-            }
-            preloadImg(img);
-          }
-          if ('requestIdleCallback' in window) {
-            requestIdleCallback(queueNext, { timeout: 600 });
-          } else {
-            setTimeout(queueNext, 120);
-          }
-        }
-
-        if ('requestIdleCallback' in window) {
-          requestIdleCallback(queueNext, { timeout: 1200 });
-        } else {
-          setTimeout(queueNext, 400);
-        }
-      }
-
-      if (document.readyState === 'complete') {
-        startIdlePreload();
-      } else {
-        window.addEventListener('load', startIdlePreload, { once: true });
-      }
-
-      // 3. When category pills or filter buttons are clicked, immediately preload active card images
-      function triggerActiveCategory() {
+      // 2. When category pills or filter buttons are clicked, immediately preload cards in that active category
+      function onCategorySelect() {
         setTimeout(function () {
-          var active = document.querySelectorAll('.mc-dish-card:not(.is-hidden) img');
-          for (var a = 0; a < active.length; a++) {
-            preloadImg(active[a]);
+          var visibleCards = document.querySelectorAll('.mc-dish-card:not(.is-hidden)');
+          var limit = Math.min(visibleCards.length, 6);
+          for (var a = 0; a < limit; a++) {
+            preloadCard(visibleCards[a]);
           }
         }, 30);
       }
 
       var pills = document.querySelectorAll('.mc-cat-pill, #mc-filter-all-btn, #mc-sig-discover-btn, #mc-filter-drinks-btn');
       for (var p = 0; p < pills.length; p++) {
-        pills[p].addEventListener('click', triggerActiveCategory);
+        pills[p].addEventListener('click', onCategorySelect);
       }
     })();
   </script>
