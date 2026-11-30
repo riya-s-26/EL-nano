@@ -245,6 +245,13 @@
           el.innerHTML = dict[key];
         }
       });
+      var placeholders = [].slice.call(document.querySelectorAll('[data-i18n-placeholder]'));
+      placeholders.forEach(function (el) {
+        var key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key] !== undefined) {
+          el.setAttribute('placeholder', dict[key]);
+        }
+      });
     }
 
     // Persist choice in localStorage
