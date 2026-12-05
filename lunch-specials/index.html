@@ -17,6 +17,7 @@
   <link rel="icon" href="../assets/logo/el-nano-miami-green.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/style.css?v=13.0">
   <link rel="stylesheet" href="../assets/css/lunch-brunch.css?v=2.0">
+  <link rel="stylesheet" href="../assets/css/brunch-flipbook.css?v=1.0">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="canonical" href="https://riya-s-26.github.io/EL-nano/lunch-specials/">
 </head>
@@ -299,124 +300,70 @@
            VIEW 2: BRUNCH MENU (Weekend & Special Hours View)
            =================================================================== -->
       <div id="lb-view-brunch" class="lb-menu-view" style="display: none;">
+        <!-- SUNDAY BRUNCH DIGITAL FLIPBOOK -->
+        <section class="mc-brunch-section" id="sunday-brunch" aria-label="Brunch">
+          <button type="button" class="mc-brunch-fs-close" id="mc-brunch-fs-close">
+            <span aria-hidden="true">✕</span>
+            <span data-i18n="brunch_btn_exit_fullscreen">Exit Fullscreen</span>
+          </button>
+          <div class="mc-brunch-container">
+            <header class="mc-brunch-header">
+              <span class="mc-brunch-eyebrow" data-i18n="brunch_book_eyebrow">HOURS TBD · MIRACLE MILE</span>
+              <h2 class="mc-brunch-title" data-i18n="brunch_book_title">Brunch</h2>
+              <span class="mc-brunch-tbd" data-i18n="brunch_book_tbd">DAYS TBD</span>
+              <p class="mc-brunch-hint" data-i18n="brunch_book_hint">Drag corners or swipe to turn pages</p>
+            </header>
 
-        <!-- Section 1 -->
-        <section class="lb-course-sec">
-          <div class="lb-sec-header">
-            <span class="lb-sec-badge" aria-hidden="true">1</span>
-            <div class="lb-sec-titles">
-              <h2 class="lb-sec-title" data-i18n="lb_brunch_sec1_title">Section name</h2>
-              <span class="lb-sec-subtitle" data-i18n="lb_choose_one">CHOOSE ONE</span>
+            <div class="mc-brunch-stage">
+              <div class="mc-brunch-loader" id="mc-brunch-loader">
+                <div class="mc-brunch-spinner" aria-hidden="true"></div>
+                <span data-i18n="brunch_book_loading">Loading Sunday Brunch Menu...</span>
+              </div>
+
+              <div class="mc-brunch-error" id="mc-brunch-error">
+                <p>Unable to load interactive preview. Please open the original PDF below.</p>
+              </div>
+
+              <div class="mc-brunch-book-frame">
+                <button type="button" class="mc-brunch-side-arrow mc-brunch-side-arrow--prev" id="mc-brunch-side-prev" aria-label="Previous page" disabled>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+
+                <div class="mc-brunch-viewport" id="mc-brunch-viewport">
+                  <div class="mc-brunch-zoom-wrap" id="mc-brunch-zoom-wrap">
+                    <div class="mc-brunch-book" id="mc-brunch-book"></div>
+                  </div>
+                </div>
+
+                <button type="button" class="mc-brunch-side-arrow mc-brunch-side-arrow--next" id="mc-brunch-side-next" aria-label="Next page">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+              </div>
+
+              <div class="mc-brunch-toolbar" role="toolbar" aria-label="Brunch Menu Controls">
+                <button type="button" class="mc-brunch-btn" id="mc-brunch-prev" disabled>
+                  <span aria-hidden="true">←</span>
+                  <span data-i18n="brunch_btn_prev">Previous</span>
+                </button>
+                <span class="mc-brunch-indicator" id="mc-brunch-page-indicator" aria-live="polite">Page 1 of 4</span>
+                <button type="button" class="mc-brunch-btn" id="mc-brunch-next">
+                  <span data-i18n="brunch_btn_next">Next</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+                <button type="button" class="mc-brunch-btn" id="mc-brunch-zoom-out" disabled>
+                  <span aria-hidden="true">−</span>
+                  <span data-i18n="brunch_btn_zoom_out">Zoom Out</span>
+                </button>
+                <button type="button" class="mc-brunch-btn" id="mc-brunch-zoom-reset" disabled data-i18n="brunch_btn_zoom_reset">Reset</button>
+                <button type="button" class="mc-brunch-btn" id="mc-brunch-zoom-in">
+                  <span aria-hidden="true">+</span>
+                  <span data-i18n="brunch_btn_zoom_in">Zoom In</span>
+                </button>
+                <button type="button" class="mc-brunch-btn" id="mc-brunch-fullscreen" data-i18n="brunch_btn_fullscreen">Fullscreen</button>
+              </div>
             </div>
-          </div>
-
-          <div class="lb-cards-grid lb-grid-4">
-            <article class="lb-card">
-              <div class="lb-card-media">
-                
-              </div>
-              <div class="lb-card-body">
-                <h3 class="lb-card-title" data-i18n="lb_brunch_dish_name">Brunch dish name</h3>
-                <p class="lb-card-desc" data-i18n="lb_brunch_dish_desc">Short description from the brunch menu</p>
-              </div>
-            </article>
-
-            <article class="lb-card">
-              <div class="lb-card-media">
-                
-              </div>
-              <div class="lb-card-body">
-                <h3 class="lb-card-title" data-i18n="lb_brunch_dish_name">Brunch dish name</h3>
-                <p class="lb-card-desc" data-i18n="lb_brunch_dish_desc">Short description from the brunch menu</p>
-              </div>
-            </article>
-
-            <article class="lb-card">
-              <div class="lb-card-media">
-                
-              </div>
-              <div class="lb-card-body">
-                <h3 class="lb-card-title" data-i18n="lb_brunch_dish_name">Brunch dish name</h3>
-                <p class="lb-card-desc" data-i18n="lb_brunch_dish_desc">Short description from the brunch menu</p>
-              </div>
-            </article>
-
-            <article class="lb-card">
-              <div class="lb-card-media">
-                
-              </div>
-              <div class="lb-card-body">
-                <h3 class="lb-card-title" data-i18n="lb_brunch_dish_name">Brunch dish name</h3>
-                <p class="lb-card-desc" data-i18n="lb_brunch_dish_desc">Short description from the brunch menu</p>
-              </div>
-            </article>
           </div>
         </section>
-
-        <!-- Section 2 -->
-        <section class="lb-course-sec">
-          <div class="lb-sec-header">
-            <span class="lb-sec-badge" aria-hidden="true">2</span>
-            <div class="lb-sec-titles">
-              <h2 class="lb-sec-title" data-i18n="lb_brunch_sec2_title">Section name</h2>
-              <span class="lb-sec-subtitle" data-i18n="lb_choose_one">CHOOSE ONE</span>
-            </div>
-          </div>
-
-          <div class="lb-cards-grid lb-grid-3">
-            <article class="lb-card">
-              <div class="lb-card-media">
-                
-              </div>
-              <div class="lb-card-body">
-                <h3 class="lb-card-title" data-i18n="lb_brunch_dish_name">Brunch dish name</h3>
-                <p class="lb-card-desc" data-i18n="lb_brunch_dish_desc">Short description from the brunch menu</p>
-              </div>
-            </article>
-
-            <article class="lb-card">
-              <div class="lb-card-media">
-                
-              </div>
-              <div class="lb-card-body">
-                <h3 class="lb-card-title" data-i18n="lb_brunch_dish_name">Brunch dish name</h3>
-                <p class="lb-card-desc" data-i18n="lb_brunch_dish_desc">Short description from the brunch menu</p>
-              </div>
-            </article>
-
-            <article class="lb-card">
-              <div class="lb-card-media">
-                
-              </div>
-              <div class="lb-card-body">
-                <h3 class="lb-card-title" data-i18n="lb_brunch_dish_name">Brunch dish name</h3>
-                <p class="lb-card-desc" data-i18n="lb_brunch_dish_desc">Short description from the brunch menu</p>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <!-- Section 3 -->
-        <section class="lb-course-sec">
-          <div class="lb-sec-header">
-            <span class="lb-sec-badge" aria-hidden="true">3</span>
-            <div class="lb-sec-titles">
-              <h2 class="lb-sec-title" data-i18n="lb_brunch_sec3_title">Section name</h2>
-              <span class="lb-sec-subtitle" data-i18n="lb_choose_one">CHOOSE ONE</span>
-            </div>
-          </div>
-
-          <article class="lb-card lb-card-full">
-            <div class="lb-card-media lb-card-media-banner">
-              
-            </div>
-            <div class="lb-card-body">
-              <h3 class="lb-card-title" data-i18n="lb_brunch_dish_name">Brunch dish name</h3>
-              <p class="lb-card-desc" data-i18n="lb_brunch_dish_desc">Short description from the brunch menu</p>
-            </div>
-          </article>
-        </section>
-
       </div>
 
       <!-- BOTTOM NAVIGATION BANNER (Toggles between Lunch and Brunch) -->
@@ -507,5 +454,8 @@
   <script src="../assets/js/translations.js?v=13.0" defer></script>
   <script src="../assets/js/main.js?v=2.7" defer></script>
   <script src="../assets/js/lunch-brunch.js?v=2.0" defer></script>
+  <script src="../assets/vendor/pdfjs/pdf.min.js" defer></script>
+  <script src="../assets/vendor/page-flip/page-flip.browser.js" defer></script>
+  <script src="../assets/js/brunch-flipbook.js?v=1.0" defer></script>
 </body>
 </html>

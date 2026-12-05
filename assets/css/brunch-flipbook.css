@@ -1,0 +1,510 @@
+/* ==========================================================================
+   El Ñaño Miami — Sunday Brunch Digital Flipbook Stylesheet
+   Brand Palette: Deep Green (#003C28), Dark Green (#00271A),
+   Light Green (#ADCC70), Cream (#FAF3E6), Yellow (#FBCA27)
+   Typography: Headings "Paytone One", Body & UI "Lexend"
+   ========================================================================== */
+
+.mc-brunch-section {
+  background-color: var(--cream, #FAF3E6);
+  padding: clamp(40px, 5vw, 68px) 0;
+  margin-top: clamp(28px, 4vw, 48px);
+  border-top: 1px solid var(--cream-alt, #F3EBD8);
+}
+
+.mc-brunch-container {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.mc-brunch-header {
+  text-align: center;
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+
+.mc-brunch-eyebrow {
+  display: block;
+  font-family: var(--font-body, "Lexend", sans-serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--g, #003C28);
+  margin-bottom: 8px;
+}
+
+.mc-brunch-title {
+  font-family: var(--font-display, "Paytone One", sans-serif);
+  font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+  line-height: 1.06;
+  color: var(--g-deep, #00271A);
+  margin: 0 0 12px 0;
+}
+
+.mc-brunch-tbd {
+  display: inline-block;
+  font-family: var(--font-body, "Lexend", sans-serif);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--g-deep, #00271A);
+  background-color: var(--y, #FBCA27);
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.mc-brunch-hint {
+  font-family: var(--font-body, "Lexend", sans-serif);
+  font-size: 0.92rem;
+  color: var(--g, #003C28);
+  margin: 0;
+}
+
+.mc-brunch-stage {
+  background-color: var(--g-deep, #00271A);
+  border-radius: var(--radius-lg, 20px);
+  padding: clamp(20px, 3vw, 34px) clamp(16px, 3vw, 32px);
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.mc-brunch-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../img/Floral-Pattern.jpeg");
+  background-repeat: repeat;
+  background-size: 640px auto;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mc-brunch-stage > * {
+  position: relative;
+  z-index: 1;
+}
+
+.mc-brunch-book-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.5vw, 18px);
+}
+
+.mc-brunch-side-arrow {
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(251, 202, 39, 0.55);
+  background-color: rgba(0, 60, 40, 0.92);
+  color: var(--y, #FBCA27);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+  z-index: 20;
+}
+
+.mc-brunch-side-arrow:hover:not(:disabled),
+.mc-brunch-side-arrow:focus-visible:not(:disabled) {
+  background-color: var(--y, #FBCA27);
+  color: var(--g-deep, #00271A);
+  transform: scale(1.06);
+  outline: none;
+}
+
+.mc-brunch-side-arrow:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+.mc-brunch-fs-close {
+  display: none;
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 10010;
+  background-color: var(--y, #FBCA27);
+  color: var(--g-deep, #00271A);
+  border: 2px solid var(--g-deep, #00271A);
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-family: var(--font-body, "Lexend", sans-serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.mc-brunch-section:fullscreen,
+.mc-brunch-section.is-fs-fallback {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: var(--g-deep, #00271A);
+  padding: 20px 16px;
+  margin-top: 0;
+  border-top: none;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.mc-brunch-section:fullscreen .mc-brunch-eyebrow,
+.mc-brunch-section.is-fs-fallback .mc-brunch-eyebrow,
+.mc-brunch-section:fullscreen .mc-brunch-title,
+.mc-brunch-section.is-fs-fallback .mc-brunch-title,
+.mc-brunch-section:fullscreen .mc-brunch-hint,
+.mc-brunch-section.is-fs-fallback .mc-brunch-hint {
+  color: var(--cream, #FAF3E6);
+}
+
+.mc-brunch-section:fullscreen .mc-brunch-fs-close,
+.mc-brunch-section.is-fs-fallback .mc-brunch-fs-close {
+  display: inline-flex;
+}
+
+.mc-brunch-viewport {
+  position: relative;
+  width: 100%;
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--radius-md, 14px);
+}
+
+.mc-brunch-viewport.is-zoomed {
+  overflow: auto;
+  align-items: flex-start;
+  justify-content: flex-start;
+  max-height: 78vh;
+  cursor: grab;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mc-brunch-viewport.is-zoomed:active {
+  cursor: grabbing;
+}
+
+.mc-brunch-zoom-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0 auto;
+  transform-origin: top left;
+}
+
+.mc-brunch-viewport.is-zoomed .mc-brunch-book {
+  pointer-events: none;
+}
+
+.mc-brunch-book {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  user-select: none;
+}
+
+.mc-brunch-book.is-closed-cover .stf__wrapper {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Portrait Closed-Book Front Cover Overlay (Page 1) */
+.mc-brunch-full-cover {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  cursor: pointer;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #FAF3E6;
+  border-radius: 4px 12px 12px 4px;
+  box-shadow:
+    inset 10px 0 18px -8px rgba(0, 39, 26, 0.28),
+    0 22px 48px rgba(0, 0, 0, 0.52),
+    0 6px 16px rgba(0, 0, 0, 0.3);
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.mc-brunch-full-cover.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.mc-brunch-cover-half {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.mc-brunch-cover-half canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mc-brunch-cover-logo-wrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  padding: clamp(22px, 3vw, 38px) clamp(26px, 3.6vw, 44px);
+  border-radius: 28px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(250, 243, 230, 0.95) 0%,
+    rgba(250, 243, 230, 0.86) 60%,
+    rgba(250, 243, 230, 0) 82%
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.4vw, 16px);
+  text-align: center;
+}
+
+.mc-brunch-cover-logo {
+  display: block;
+  width: clamp(145px, 18vw, 220px);
+  height: auto;
+  filter: drop-shadow(0 2px 6px rgba(0, 39, 26, 0.14));
+}
+
+.mc-brunch-cover-subtitle {
+  display: block;
+  font-family: var(--font-display, "Paytone One", sans-serif);
+  font-size: clamp(0.95rem, 1.45vw, 1.35rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--g, #003C28);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* Subtle center fold shadow when book is open (Pages 2 + 3 spread) */
+.mc-brunch-book.is-open-spread::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 32px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 9;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.16) 46%,
+    rgba(255, 255, 255, 0.12) 52%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+@media (max-width: 880px) {
+  .mc-brunch-full-cover {
+    left: 0;
+    width: 100%;
+    transform: none;
+    border-radius: 6px;
+  }
+
+  .mc-brunch-book.is-open-spread::after {
+    display: none;
+  }
+
+  .mc-brunch-side-arrow {
+    width: 36px;
+    height: 36px;
+  }
+
+  .mc-brunch-cover-logo-wrap {
+    padding: 18px 24px;
+    gap: 10px;
+  }
+
+  .mc-brunch-cover-logo {
+    width: clamp(128px, 36vw, 180px);
+  }
+
+  .mc-brunch-cover-subtitle {
+    font-size: clamp(0.85rem, 3.2vw, 1.05rem);
+  }
+}
+
+.mc-brunch-page {
+  background-color: #FAF3E6;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 0 1px rgba(0, 39, 26, 0.08);
+}
+
+.mc-brunch-page canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.mc-brunch-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 56px 20px;
+  color: var(--cream, #FAF3E6);
+  font-family: var(--font-body, "Lexend", sans-serif);
+  font-size: 0.95rem;
+}
+
+.mc-brunch-loader.is-hidden {
+  display: none;
+}
+
+.mc-brunch-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(251, 202, 39, 0.25);
+  border-top-color: var(--y, #FBCA27);
+  border-radius: 50%;
+  animation: mcBrunchSpin 0.8s linear infinite;
+}
+
+@keyframes mcBrunchSpin {
+  to { transform: rotate(360deg); }
+}
+
+.mc-brunch-error {
+  display: none;
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--cream, #FAF3E6);
+  font-family: var(--font-body, "Lexend", sans-serif);
+}
+
+.mc-brunch-error.is-visible {
+  display: block;
+}
+
+/* Toolbar */
+.mc-brunch-toolbar {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(250, 243, 230, 0.14);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.mc-brunch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(250, 243, 230, 0.28);
+  background-color: var(--g, #003C28);
+  color: var(--cream, #FAF3E6);
+  font-family: var(--font-body, "Lexend", sans-serif);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.mc-brunch-btn:hover:not(:disabled),
+.mc-brunch-btn:focus-visible:not(:disabled) {
+  background-color: var(--y, #FBCA27);
+  border-color: var(--y, #FBCA27);
+  color: var(--g-deep, #00271A);
+  outline: none;
+}
+
+.mc-brunch-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.mc-brunch-btn-accent {
+  background-color: var(--y, #FBCA27);
+  border-color: var(--y, #FBCA27);
+  color: var(--g-deep, #00271A);
+  font-weight: 700;
+}
+
+.mc-brunch-btn-accent:hover:not(:disabled),
+.mc-brunch-btn-accent:focus-visible:not(:disabled) {
+  background-color: var(--g-light, #ADCC70);
+  border-color: var(--g-light, #ADCC70);
+  color: var(--g-deep, #00271A);
+}
+
+.mc-brunch-indicator {
+  font-family: var(--font-body, "Lexend", sans-serif);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--cream, #FAF3E6);
+  padding: 6px 12px;
+  background-color: rgba(0, 60, 40, 0.85);
+  border: 1px solid rgba(173, 204, 112, 0.3);
+  border-radius: 999px;
+  min-width: 110px;
+  text-align: center;
+}
+
+@media (max-width: 880px) {
+  .mc-brunch-toolbar {
+    justify-content: center;
+  }
+
+  .mc-brunch-controls-group {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 580px) {
+  .mc-brunch-stage {
+    padding: 12px;
+    border-radius: var(--radius-md, 14px);
+  }
+
+  .mc-brunch-btn {
+    padding: 8px 12px;
+    font-size: 0.76rem;
+  }
+}

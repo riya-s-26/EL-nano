@@ -31,7 +31,7 @@
   const bannerTitle = document.getElementById('lb-banner-title');
   const bannerToggleBtn = document.getElementById('lb-banner-toggle-btn');
 
-  let currentTab = 'lunch';
+  let currentTab = (window.location.hash === '#lb-view-brunch' || window.location.hash === '#sunday-brunch') ? 'brunch' : 'lunch';
   let currentDay = 'friday'; // Friday is active by default to showcase the celebrated Caldo de Bola special
 
   function updateView() {
