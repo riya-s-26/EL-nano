@@ -208,7 +208,7 @@
   box-shadow: 0 2px 8px rgba(0, 60, 40, 0.12);
 }
 
-/* Brunch Days TBD Badge */
+/* Brunch Days Badge */
 .lb-tbd-group {
   display: inline-flex;
   align-items: center;
@@ -224,14 +224,6 @@
   border-radius: 999px;
   background-color: var(--y, #FBCA27);
   color: var(--g-deep, #00271A);
-}
-
-.lb-tbd-empty {
-  display: inline-block;
-  width: 32px;
-  height: 24px;
-  border-radius: 999px;
-  background-color: rgba(0, 60, 40, 0.08);
 }
 
 .lb-hero-right {
@@ -301,14 +293,6 @@
   transition: font-size 0.2s ease;
 }
 
-/* Responsive fix when badge displays text (PRECIO / PRICE) instead of short price digits */
-.lb-price-badge.is-text .lb-price-amount,
-.lb-price-badge[data-text="true"] .lb-price-amount {
-  font-size: clamp(1.05rem, 2.4vw, 1.18rem);
-  letter-spacing: 0.02em;
-  line-height: 1.1;
-}
-
 .lb-price-sub {
   font-family: var(--font-body, "Plus Jakarta Sans", sans-serif);
   font-size: 0.72rem;
@@ -318,13 +302,6 @@
   text-transform: uppercase;
   margin-top: 2px;
   white-space: nowrap;
-}
-
-.lb-price-badge.is-text .lb-price-sub,
-.lb-price-badge[data-text="true"] .lb-price-sub {
-  font-size: 0.76rem;
-  letter-spacing: 0.1em;
-  margin-top: 3px;
 }
 
 /* ── 4. Content Container & Friday Banner ── */

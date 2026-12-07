@@ -108,6 +108,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  touch-action: manipulation;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
   transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
   z-index: 20;
@@ -184,6 +185,7 @@
   justify-content: center;
   overflow: hidden;
   border-radius: var(--radius-md, 14px);
+  touch-action: pan-y;
 }
 
 .mc-brunch-viewport.is-zoomed {
@@ -193,6 +195,7 @@
   max-height: 78vh;
   cursor: grab;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
 }
 
 .mc-brunch-viewport.is-zoomed:active {
@@ -205,12 +208,17 @@
   align-items: center;
   justify-content: center;
   width: 100%;
+  flex-shrink: 0;
   margin: 0 auto;
-  transform-origin: top left;
 }
 
 .mc-brunch-viewport.is-zoomed .mc-brunch-book {
   pointer-events: none;
+  margin: 0;
+}
+
+.mc-brunch-viewport.is-pinching .mc-brunch-book {
+  transition: none;
 }
 
 .mc-brunch-book {
@@ -219,6 +227,8 @@
   max-width: 1100px;
   margin: 0 auto;
   user-select: none;
+  transform-origin: top left;
+  transition: transform 0.18s ease-out;
 }
 
 .mc-brunch-book.is-closed-cover .stf__wrapper {
@@ -444,6 +454,7 @@
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
+  touch-action: manipulation;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 

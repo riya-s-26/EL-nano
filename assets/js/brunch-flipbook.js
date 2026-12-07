@@ -17,6 +17,8 @@
   var LOGO_URL = '../assets/logo/el-nano-miami-green.svg';
   var TOTAL_PAGES = 4;
   var ZOOM_STEPS = [1, 1.35, 1.75, 2.2];
+  var MIN_ZOOM = 1;
+  var MAX_ZOOM = 2.2;
   var BREAKPOINT_PX = 881;
 
   var sectionEl = document.getElementById('sunday-brunch');
@@ -47,7 +49,10 @@
   var fullCoverEl = null;
   var currentPageIndex = 0; // 0-based (0..3)
   var currentPortraitMode = window.innerWidth < BREAKPOINT_PX;
-  var zoomIndex = 0;
+  var lastWindowWidth = window.innerWidth;
+  var currentZoom = 1;
+  var lockedBaseSize = null;
+  var isPinching = false;
   var resizeTimer = null;
 
   function getTranslation(key, fallback) {
@@ -80,35 +85,83 @@
     }
   }
 
-  function applyZoom() {
+  function applyZoom(anchorX, anchorY) {
     if (!viewportEl || !zoomWrapEl || !bookEl) return;
-    var zoom = ZOOM_STEPS[zoomIndex];
 
-    if (zoom <= 1) {
+    currentZoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, currentZoom));
+    if (currentZoom <= 1.02) {
+      currentZoom = 1;
+    }
+
+    if (currentZoom <= 1) {
       viewportEl.classList.remove('is-zoomed');
-      zoomWrapEl.style.transform = '';
+      viewportEl.style.height = '';
       zoomWrapEl.style.width = '';
       zoomWrapEl.style.height = '';
+      bookEl.style.position = '';
+      bookEl.style.top = '';
+      bookEl.style.left = '';
+      bookEl.style.width = '';
+      bookEl.style.height = '';
+      bookEl.style.transform = '';
+      bookEl.style.transformOrigin = '';
+      lockedBaseSize = null;
       viewportEl.scrollTop = 0;
       viewportEl.scrollLeft = 0;
     } else {
-      var rect = bookEl.getBoundingClientRect();
-      // Use unscaled dimensions if already scaled
-      var baseW = bookEl.offsetWidth || rect.width;
-      var baseH = bookEl.offsetHeight || rect.height;
+      var prevZoom = lockedBaseSize ? lockedBaseSize.lastZoom : 1;
+      if (!lockedBaseSize) {
+        var baseW = bookEl.offsetWidth;
+        var baseH = bookEl.offsetHeight;
+        var baseVpH = viewportEl.clientHeight || baseH;
+        if (!baseW || !baseH) return;
+        lockedBaseSize = { w: baseW, h: baseH, vpH: baseVpH, lastZoom: 1 };
+      }
+
+      var vpW = viewportEl.clientWidth;
+      var vpH = Math.min(lockedBaseSize.vpH, Math.round(window.innerHeight * 0.78));
+      var prevScaledW = lockedBaseSize.w * prevZoom;
+      var prevScaledH = lockedBaseSize.h * prevZoom;
+
+      var normX = typeof anchorX === 'number'
+        ? anchorX
+        : (prevZoom <= 1 ? 0.5 : (viewportEl.scrollLeft + vpW / 2) / Math.max(1, prevScaledW));
+      var normY = typeof anchorY === 'number'
+        ? anchorY
+        : (prevZoom <= 1 ? 0.5 : (viewportEl.scrollTop + vpH / 2) / Math.max(1, prevScaledH));
+
+      normX = Math.min(1, Math.max(0, normX));
+      normY = Math.min(1, Math.max(0, normY));
+
+      var newScaledW = Math.round(lockedBaseSize.w * currentZoom);
+      var newScaledH = Math.round(lockedBaseSize.h * currentZoom);
+
       viewportEl.classList.add('is-zoomed');
-      zoomWrapEl.style.width = Math.round(baseW * zoom) + 'px';
-      zoomWrapEl.style.height = Math.round(baseH * zoom) + 'px';
-      zoomWrapEl.style.transform = 'scale(' + zoom + ')';
+      viewportEl.style.height = vpH + 'px';
+      zoomWrapEl.style.width = newScaledW + 'px';
+      zoomWrapEl.style.height = newScaledH + 'px';
+
+      bookEl.style.position = 'absolute';
+      bookEl.style.top = '0';
+      bookEl.style.left = '0';
+      bookEl.style.width = lockedBaseSize.w + 'px';
+      bookEl.style.height = lockedBaseSize.h + 'px';
+      bookEl.style.transformOrigin = 'top left';
+      bookEl.style.transform = 'scale(' + currentZoom + ')';
+
+      lockedBaseSize.lastZoom = currentZoom;
+
+      viewportEl.scrollLeft = Math.max(0, Math.round(normX * newScaledW - viewportEl.clientWidth / 2));
+      viewportEl.scrollTop = Math.max(0, Math.round(normY * newScaledH - viewportEl.clientHeight / 2));
     }
 
-    if (zoomOutBtn) zoomOutBtn.disabled = zoomIndex <= 0;
-    if (zoomResetBtn) zoomResetBtn.disabled = zoomIndex <= 0;
-    if (zoomInBtn) zoomInBtn.disabled = zoomIndex >= ZOOM_STEPS.length - 1;
+    if (zoomOutBtn) zoomOutBtn.disabled = currentZoom <= MIN_ZOOM;
+    if (zoomResetBtn) zoomResetBtn.disabled = currentZoom <= MIN_ZOOM;
+    if (zoomInBtn) zoomInBtn.disabled = currentZoom >= MAX_ZOOM - 0.01;
   }
 
   function resetZoom() {
-    zoomIndex = 0;
+    currentZoom = 1;
     applyZoom();
   }
 
@@ -294,6 +347,10 @@
       }
     }, { passive: true });
     overlay.addEventListener('touchend', function (e) {
+      if (isPinching || currentZoom > 1) {
+        touchStartX = null;
+        return;
+      }
       if (touchStartX !== null && e.changedTouches && e.changedTouches.length) {
         var dx = e.changedTouches[0].clientX - touchStartX;
         touchStartX = null;
@@ -303,7 +360,7 @@
       }
     }, { passive: true });
     overlay.addEventListener('click', function () {
-      if (!pageFlip || zoomIndex > 0) return;
+      if (!pageFlip || currentZoom > 1 || isPinching) return;
       pageFlip.flipNext();
     });
     overlay.addEventListener('keydown', function (e) {
@@ -411,13 +468,13 @@
   // Controls
   function goPrev() {
     if (!pageFlip) return;
-    if (zoomIndex > 0) resetZoom();
+    if (currentZoom > 1) resetZoom();
     pageFlip.flipPrev();
   }
 
   function goNext() {
     if (!pageFlip) return;
-    if (zoomIndex > 0) resetZoom();
+    if (currentZoom > 1) resetZoom();
     pageFlip.flipNext();
   }
 
@@ -428,8 +485,15 @@
 
   if (zoomInBtn) {
     zoomInBtn.addEventListener('click', function () {
-      if (zoomIndex < ZOOM_STEPS.length - 1) {
-        zoomIndex++;
+      for (var i = 0; i < ZOOM_STEPS.length; i++) {
+        if (ZOOM_STEPS[i] > currentZoom + 0.05) {
+          currentZoom = ZOOM_STEPS[i];
+          applyZoom();
+          return;
+        }
+      }
+      if (currentZoom < MAX_ZOOM) {
+        currentZoom = MAX_ZOOM;
         applyZoom();
       }
     });
@@ -437,10 +501,14 @@
 
   if (zoomOutBtn) {
     zoomOutBtn.addEventListener('click', function () {
-      if (zoomIndex > 0) {
-        zoomIndex--;
-        applyZoom();
+      for (var i = ZOOM_STEPS.length - 1; i >= 0; i--) {
+        if (ZOOM_STEPS[i] < currentZoom - 0.05) {
+          currentZoom = ZOOM_STEPS[i];
+          applyZoom();
+          return;
+        }
       }
+      resetZoom();
     });
   }
 
@@ -448,16 +516,26 @@
     zoomResetBtn.addEventListener('click', resetZoom);
   }
 
-  // Drag-to-pan when zoomed on desktop
+  // Drag-to-pan when zoomed on desktop + two-finger pinch zoom on mobile
   var isPanning = false;
   var panStartX = 0;
   var panStartY = 0;
   var panScrollLeft = 0;
   var panScrollTop = 0;
+  var pinchStartDist = 0;
+  var pinchStartZoom = 1;
+  var pinchAnchorX = 0.5;
+  var pinchAnchorY = 0.5;
+
+  function getTouchDist(t1, t2) {
+    var dx = t2.clientX - t1.clientX;
+    var dy = t2.clientY - t1.clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
 
   if (viewportEl) {
     viewportEl.addEventListener('mousedown', function (e) {
-      if (zoomIndex <= 0) return;
+      if (currentZoom <= 1) return;
       isPanning = true;
       panStartX = e.clientX;
       panStartY = e.clientY;
@@ -474,6 +552,43 @@
     window.addEventListener('mouseup', function () {
       isPanning = false;
     });
+
+    viewportEl.addEventListener('touchstart', function (e) {
+      if (e.touches && e.touches.length === 2) {
+        e.preventDefault();
+        isPinching = true;
+        viewportEl.classList.add('is-pinching');
+        bookEl.style.pointerEvents = 'none';
+        pinchStartDist = getTouchDist(e.touches[0], e.touches[1]);
+        pinchStartZoom = currentZoom;
+        var rect = zoomWrapEl.getBoundingClientRect();
+        var midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+        var midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        pinchAnchorX = rect.width ? (midX - rect.left) / rect.width : 0.5;
+        pinchAnchorY = rect.height ? (midY - rect.top) / rect.height : 0.5;
+      }
+    }, { passive: false });
+
+    viewportEl.addEventListener('touchmove', function (e) {
+      if (!isPinching || !e.touches || e.touches.length !== 2 || !pinchStartDist) return;
+      e.preventDefault();
+      var dist = getTouchDist(e.touches[0], e.touches[1]);
+      currentZoom = pinchStartZoom * (dist / pinchStartDist);
+      applyZoom(pinchAnchorX, pinchAnchorY);
+    }, { passive: false });
+
+    function endPinch(e) {
+      if (!isPinching) return;
+      if (!e.touches || e.touches.length === 0) {
+        isPinching = false;
+        viewportEl.classList.remove('is-pinching');
+        bookEl.style.pointerEvents = '';
+        pinchStartDist = 0;
+      }
+    }
+
+    viewportEl.addEventListener('touchend', endPinch, { passive: true });
+    viewportEl.addEventListener('touchcancel', endPinch, { passive: true });
   }
 
   // Fullscreen with fallback
@@ -509,6 +624,7 @@
 
   if (fsBtn) {
     fsBtn.addEventListener('click', function () {
+      resetZoom();
       if (isNativeFullscreen() || sectionEl.classList.contains('is-fs-fallback')) {
         exitFullscreenMode();
       } else {
@@ -518,11 +634,15 @@
   }
 
   if (fsCloseBtn) {
-    fsCloseBtn.addEventListener('click', exitFullscreenMode);
+    fsCloseBtn.addEventListener('click', function () {
+      resetZoom();
+      exitFullscreenMode();
+    });
   }
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && sectionEl.classList.contains('is-fs-fallback')) {
+      resetZoom();
       exitFullscreenMode();
     }
   });
@@ -532,10 +652,15 @@
     if (!initialized || !pageFlip) return;
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
-      var nextPortrait = window.innerWidth < BREAKPOINT_PX;
+      var nextWidth = window.innerWidth;
+      var nextPortrait = nextWidth < BREAKPOINT_PX;
       if (nextPortrait !== currentPortraitMode) {
+        lastWindowWidth = nextWidth;
         resetZoom();
         mountPageFlip(currentPageIndex);
+      } else if (Math.abs(nextWidth - lastWindowWidth) > 40) {
+        lastWindowWidth = nextWidth;
+        if (currentZoom > 1) resetZoom();
       }
     }, 180);
   });
@@ -563,6 +688,7 @@
 
   // Immediate init if user clicks Brunch tab/banner or lands on #sunday-brunch / #lb-view-brunch
   function scheduleVisibleInit() {
+    resetZoom();
     requestAnimationFrame(function () {
       if (sectionEl.offsetParent !== null) {
         initFlipbook();

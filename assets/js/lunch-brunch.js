@@ -50,6 +50,8 @@
       if (heroTbdBadge) heroTbdBadge.style.display = 'none';
 
       if (priceBadge) {
+        priceBadge.style.display = '';
+        priceBadge.removeAttribute('aria-hidden');
         priceBadge.classList.remove('is-text');
         priceBadge.removeAttribute('data-text');
       }
@@ -91,18 +93,18 @@
       tabLunchBtn.classList.remove('active');
       tabLunchBtn.setAttribute('aria-selected', 'false');
 
-      heroEyebrow.textContent = isEs ? 'HORARIO TBD · MIRACLE MILE' : 'HOURS TBD · MIRACLE MILE';
+      heroEyebrow.textContent = '10AM–1PM · MIRACLE MILE';
       heroTitle.textContent = 'Brunch';
 
       if (heroDayWrap) heroDayWrap.style.display = 'none';
       if (heroTbdBadge) heroTbdBadge.style.display = 'inline-flex';
 
       if (priceBadge) {
-        priceBadge.classList.add('is-text');
-        priceBadge.setAttribute('data-text', 'true');
+        priceBadge.style.display = 'none';
+        priceBadge.setAttribute('aria-hidden', 'true');
+        priceBadge.classList.remove('is-text');
+        priceBadge.removeAttribute('data-text');
       }
-      priceAmount.textContent = isEs ? 'PRECIO' : 'PRICE';
-      priceSub.textContent = 'TBD';
 
       if (viewLunch) viewLunch.style.display = 'none';
       if (viewBrunch) viewBrunch.style.display = 'block';
