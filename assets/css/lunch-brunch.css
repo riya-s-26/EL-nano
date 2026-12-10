@@ -796,6 +796,66 @@
   margin: 8px 0 0 4px;
 }
 
+/* ── 8. QR Code & Main Website Section ── */
+.lb-qr-section {
+  background-color: #FFFFFF;
+  border: 1.5px solid rgba(0, 60, 40, 0.14);
+  border-radius: 16px;
+  padding: 24px 32px;
+  margin-top: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  box-shadow: 0 6px 20px rgba(0, 60, 40, 0.08);
+}
+
+.lb-qr-media {
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 60, 40, 0.12);
+  background-color: #FBFAF5;
+}
+
+.lb-qr-media img {
+  display: block;
+  width: 156px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+
+.lb-qr-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.lb-qr-site-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display, "Paytone One", sans-serif);
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  background-color: var(--y, #FBCA27);
+  color: var(--g-deep, #00271A);
+  padding: 11px 22px;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(0, 60, 40, 0.12);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.lb-qr-site-link:hover,
+.lb-qr-site-link:focus-visible {
+  background-color: var(--g, #003C28);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  outline: none;
+}
+
 /* ── 8. Brunch CTA Banner ── */
 .lb-bottom-banner {
   background-color: var(--g, #003C28);
@@ -1049,6 +1109,18 @@
     align-items: flex-start;
     padding: 24px 20px;
     gap: 16px;
+  }
+  .lb-qr-section {
+    flex-direction: column;
+    text-align: center;
+    padding: 22px 20px;
+    gap: 18px;
+  }
+  .lb-qr-content {
+    align-items: center;
+  }
+  .lb-qr-site-link {
+    width: 100%;
   }
   .lb-banner-btn {
     width: 100%;
