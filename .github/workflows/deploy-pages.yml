@@ -1,0 +1,65 @@
+name: Deploy El Ñaño Miami to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Stage clean website files into _site
+        run: |
+          set -e
+          rm -rf _site
+          mkdir -p _site/assets/img
+          for f in index.html 404.html about.html blogs.html contact.html lunch-specials.html menu-catalog.html menu.html CNAME robots.txt sitemap.xml .nojekyll; do
+            if [ -f "$f" ]; then cp "$f" _site/; fi
+          done
+          for d in about-us blogs contact-us frame home lunch-specials menu-catalog; do
+            if [ -d "$d" ]; then cp -R "$d" _site/; fi
+          done
+          for sub in css fonts js logo pdf vendor; do
+            if [ -d "assets/$sub" ]; then cp -R "assets/$sub" _site/assets/; fi
+          done
+          for item in assets/img/*; do
+            base="$(basename "$item")"
+            if [ "$base" != "elnano client drive pics" ]; then
+              cp -R "$item" _site/assets/img/
+            fi
+          done
+          find _site -type f \( -name "*.bak" -o -name "*.before_step2_bak" \) -delete
+          echo "=== Staged _site size ==="
+          du -sh _site
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: '_site'
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
