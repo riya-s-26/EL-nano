@@ -1,0 +1,5 @@
+User-agent: *
+
+Allow: /
+
+Sitemap: https://xn--aomiami-3zab.com/sitemap.xml
