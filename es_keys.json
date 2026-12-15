@@ -382,7 +382,7 @@
   "mc_desc_ceviche_de_pescado": "Pescado blanco encurtido con limón, sal, cebolla y tomate.",
   "mc_desc_encebollado": "De la comida criolla, nuestro encebollado de pescado, cebolla encurtida y nuestro consomé.",
   "mc_desc_guatita": "Callos guisados con patata y maní.",
-  "mc_desc_fritada": "Costillas de cerdo adobadas fritas, servidas con patacón y ensalada criolla.",
+  "mc_desc_fritada": "Trozos de cerdo cocinados lentamente y dorados hasta caramelizar, servidos con yapingacho o patacones.",
   "mc_desc_chaulafan": "Arroz frito al wok con camarones, pollo, cerdo y verduras.",
   "mc_desc_seco_de_pollo": "Guiso de Pollo, acompañado de arroz y plátano maduro.",
   "mc_desc_pan_de_yuca_con_parmesano": "Pan de queso elaborado con almidón de Yuca.",
@@ -492,5 +492,17 @@
   "lb_banner_kicker": "TAMBIÉN EN EL ÑAÑO",
   "lb_banner_title": "¿Buscas brunch?",
   "lb_banner_btn": "VER MENÚ DE BRUNCH →",
-  "lunch_view_full_menu": "Explorar Menú de Almuerzo y Brunch →"
+  "lunch_view_full_menu": "Explorar Menú de Almuerzo y Brunch →",
+  "blog_art6_cat": "BEBIDAS Y CULTURA",
+  "blog_art6_title": "Happy Hour en Coral Gables: Aprovecha al Máximo Tu Experiencia Después del Trabajo",
+  "blog_art6_desc": "Disfruta cócteles exclusivos de  y bocados ecuatorianos de  de lunes a viernes, 3–7 PM en Miracle Mile.",
+  "blog_art7_cat": "CULTURA GASTRONÓMICA",
+  "blog_art7_title": "Por Qué la Comida, las Bebidas y las Tradiciones Familiares Son el Corazón de la Cultura Ecuatoriana",
+  "blog_art7_desc": "Descubre cómo la comida ecuatoriana, las bebidas tradicionales y las reuniones familiares preservan nuestra herencia.",
+  "blog_art8_cat": "COCINA ECUATORIANA",
+  "blog_art8_title": "Planning a Family Dinner in Miami",
+  "blog_art8_desc": "Explora platos tradicionales ecuatorianos, mariscos de la costa y un ambiente familiar en Miracle Mile.",
+  "blog_art9_cat": "EXPERIENCIA CULINARIA",
+  "blog_art9_title": "Cómo elegir el restaurante perfecto para una cena en grupo en Miami",
+  "blog_art9_desc": "Descubre cómo elegir el restaurante perfecto para una cena en grupo en Miami y Coral Gables."
 }

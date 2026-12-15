@@ -369,7 +369,7 @@
   "mc_desc_ceviche_de_pescado": "Fresh white fish cured in citrus juice with red onions, tomato, cilantro, and chulpi corn.",
   "mc_desc_encebollado": "Traditional albacore tuna soup with yuca, pickled red onions, fresh herbs, and savory broth.",
   "mc_desc_guatita": "Slow-simmered tender beef tripe and potato stew in a rich artisanal peanut sauce.",
-  "mc_desc_fritada": "Crispy braised and golden caramelized pork chunks served with sweet plantains and mote.",
+  "mc_desc_fritada": "Crispy braised and golden caramelized pork chunks served with yapingacho or patacones.",
   "mc_desc_chaulafan": "Ecuadorian wok-tossed fried rice with shrimp, chicken, pork, scallions, and scrambled egg.",
   "mc_desc_seco_de_pollo": "Slow-braised chicken stew simmered in aromatic naranjilla, herbs, and spices, served with rice and sweet plantain.",
   "mc_desc_pan_de_yuca_con_parmesano": "Traditional cassava starch cheese bread baked golden with parmesan cheese.",
@@ -479,5 +479,17 @@
   "lb_banner_kicker": "ALSO AT EL ÑAÑO",
   "lb_banner_title": "Looking for brunch?",
   "lb_banner_btn": "SEE THE BRUNCH MENU →",
-  "lunch_view_full_menu": "Explore Lunch &amp; Brunch Menu →"
+  "lunch_view_full_menu": "Explore Lunch &amp; Brunch Menu →",
+  "blog_art6_cat": "DRINKS & CULTURE",
+  "blog_art6_title": "Happy Hour in Coral Gables: Making the Most of Your After-Work Experience",
+  "blog_art6_desc": "Enjoy  signature cocktails and  Ecuadorian bites Monday–Friday, 3–7 PM on Miracle Mile.",
+  "blog_art7_cat": "FOOD CULTURE",
+  "blog_art7_title": "Why Food, Drinks, and Family Traditions Are at the Heart of Ecuadorian Culture",
+  "blog_art7_desc": "Discover how Ecuadorian food, traditional drinks, and family gatherings preserve cultural heritage.",
+  "blog_art8_cat": "ECUADORIAN CUISINE",
+  "blog_art8_title": "Planning a Family Dinner in Miami",
+  "blog_art8_desc": "Explore traditional Ecuadorian dishes, coastal seafood, and family-friendly dining on Miracle Mile.",
+  "blog_art9_cat": "EXPERIENCIA CULINARIA",
+  "blog_art9_title": "Cómo elegir el restaurante perfecto para una cena en grupo en Miami",
+  "blog_art9_desc": "Descubre cómo elegir el restaurante perfecto para una cena en grupo en Miami y Coral Gables."
 }
