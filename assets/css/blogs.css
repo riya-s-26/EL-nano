@@ -1357,6 +1357,7 @@ a.blog-card-cta {
 .blog-article-h1 {
   font-family: var(--font-display, "Paytone One", sans-serif);
   font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+  font-weight: 700;
   line-height: 1.18;
   color: var(--g-deep, #00271A);
   margin: 0;
@@ -1365,6 +1366,7 @@ a.blog-card-cta {
 .blog-article-content h2 {
   font-family: var(--font-display, "Paytone One", sans-serif);
   font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  font-weight: 700;
   line-height: 1.28;
   color: var(--g, #003C28);
   margin: 34px 0 12px;
@@ -1387,15 +1389,78 @@ a.blog-card-cta {
 }
 
 .blog-article-content ul {
+  list-style: disc outside;
   margin: 12px 0 20px;
-  padding-left: 22px;
+  padding-left: 24px;
+}
+
+.blog-article-content ol {
+  list-style: decimal outside;
+  margin: 12px 0 20px;
+  padding-left: 24px;
 }
 
 .blog-article-content li {
+  display: list-item;
   font-size: 1.01rem;
   line-height: 1.72;
   color: #1F352C;
   margin-bottom: 8px;
+}
+
+.blog-article-content li::marker {
+  color: #111111;
+}
+
+.blog-article-content a {
+  color: var(--g, #003C28);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 700;
+}
+
+.blog-article-content a:hover {
+  color: #1B5E3F;
+}
+
+.blog-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 22px 0 26px;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 60, 40, 0.16);
+}
+
+.blog-article-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-body, "Lexend", sans-serif);
+  font-size: 0.96rem;
+  line-height: 1.5;
+  text-align: left;
+  background: #FFFFFF;
+}
+
+.blog-article-table thead th {
+  background: var(--g-deep, #00271A);
+  color: var(--cream, #FAF3E6);
+  font-weight: 700;
+  padding: 14px 18px;
+}
+
+.blog-article-table tbody th,
+.blog-article-table tbody td {
+  padding: 12px 18px;
+  border-top: 1px solid rgba(0, 60, 40, 0.12);
+  color: #1F352C;
+  vertical-align: top;
+}
+
+.blog-article-table tbody th {
+  font-weight: 700;
+  color: var(--g-deep, #00271A);
+  background: rgba(0, 60, 40, 0.04);
+  width: 38%;
 }
 
 .blog-article-cta-box {
