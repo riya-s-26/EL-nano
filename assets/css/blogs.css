@@ -881,8 +881,8 @@ body.blog-page::before {
   font-size: clamp(2.2rem, 3.2vw, 3.2rem);
   font-weight: 700;
   color: var(--y, #FBCA27);
-  line-height: 1.05;
-  margin: 0 0 4px 0;
+  line-height: 1.22;
+  margin: 0 0 14px 0;
 }
 
 .blog-newsletter-desc {
