@@ -513,7 +513,13 @@ window.I18N_DATA = {
   "blog_filter_drinks": "Drinks & Culture",
   "blog_filter_culture": "Food Culture",
   "blog_filter_cuisine": "Ecuadorian Cuisine",
-  "blog_filter_dining": "Dining Experience"
+  "blog_filter_dining": "Dining Experience",
+  "blog_newsletter_heading": "Stay Connected",
+  "blog_newsletter_desc": "Get the latest blog updates, recipes and Ecuadorian food stories.",
+  "blog_newsletter_placeholder": "Your Email Address",
+  "blog_newsletter_btn": "Subscribe",
+  "blog_newsletter_invalid": "Please enter a valid email address.",
+  "blog_newsletter_success": "Thank you for subscribing to El Ñaño Miami food stories!"
 },
   es: {
   "menu_catalog_kicker": "EL ÑAÑO MIAMI",
@@ -1037,6 +1043,12 @@ window.I18N_DATA = {
   "blog_filter_drinks": "Bebidas y cultura",
   "blog_filter_culture": "Cultura gastronómica",
   "blog_filter_cuisine": "Cocina ecuatoriana",
-  "blog_filter_dining": "Experiencia culinaria"
+  "blog_filter_dining": "Experiencia culinaria",
+  "blog_newsletter_heading": "Mantente al día",
+  "blog_newsletter_desc": "Recibe las últimas novedades del blog, recetas e historias sobre la gastronomía ecuatoriana.",
+  "blog_newsletter_placeholder": "Tu correo electrónico",
+  "blog_newsletter_btn": "Suscríbete",
+  "blog_newsletter_invalid": "Por favor ingresa una dirección de correo válida.",
+  "blog_newsletter_success": "¡Gracias por suscribirte a las historias gastronómicas de El Ñaño Miami!"
 }
 };
