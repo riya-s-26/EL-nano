@@ -2226,6 +2226,12 @@ html[lang="es"] .offer-price-item span,
   color: var(--y);
 }
 
+.foot-fb-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 0;
+}
+
 .foot-map-section {
   padding: 28px 0;
   border-bottom: 1px solid rgba(250, 243, 230, 0.15);
