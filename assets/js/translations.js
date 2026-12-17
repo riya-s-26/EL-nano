@@ -493,7 +493,7 @@ window.I18N_DATA = {
   "blog_art7_title": "Why Food, Drinks, and Family Traditions Are at the Heart of Ecuadorian Culture",
   "blog_art7_desc": "Discover how Ecuadorian food, traditional drinks, and family gatherings preserve cultural heritage.",
   "blog_art8_cat": "ECUADORIAN CUISINE",
-  "blog_art8_title": "Planning a Family Dinner in Miami",
+  "blog_art8_title": "Planning a Family Dinner in Miami? Discover the Joy of Ecuadorian Food",
   "blog_art8_desc": "Discover authentic Ecuadorian food, coastal seafood, traditional dishes, and a memorable family dining experience at El Ñaño Miami in Coral Gables.",
   "blog_art9_cat": "DINING EXPERIENCE",
   "blog_art9_title": "How to Choose the Perfect Restaurant for a Group Dinner in Miami",
