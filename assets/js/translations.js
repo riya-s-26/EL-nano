@@ -519,7 +519,19 @@ window.I18N_DATA = {
   "blog_newsletter_placeholder": "Your Email Address",
   "blog_newsletter_btn": "Subscribe",
   "blog_newsletter_invalid": "Please enter a valid email address.",
-  "blog_newsletter_success": "Thank you for subscribing to El Ñaño Miami food stories!"
+  "blog_newsletter_success": "Thank you for subscribing to El Ñaño Miami food stories!",
+  "blog_art10_cat": "ECUADORIAN CUISINE",
+  "blog_art10_title": "What Makes Ecuadorian Food Different from Other Latin American Cuisines?",
+  "blog_art10_desc": "Discover what makes Ecuadorian food unique, from seafood and plantains to traditional dishes at El Ñaño Miami in Coral Gables.",
+  "blog_art11_cat": "DINING EXPERIENCE",
+  "blog_art11_title": "Why Choose El Ñaño Restaurant for a Family Dinner in Coral Gables, Miami?",
+  "blog_art11_desc": "Planning a family dinner in Coral Gables? Discover Ecuadorian home-style cooking, group dining, and tropical flavors at El Ñaño Miami.",
+  "blog_art12_cat": "ECUADORIAN CUISINE",
+  "blog_art12_title": "Looking for an Authentic Seafood Restaurant in Coral Gables? Here's What to Try",
+  "blog_art12_desc": "Looking for seafood in Coral Gables? Explore Ecuadorian ceviche, encebollado, cazuela, encocado, and grilled seafood at El Ñaño Miami.",
+  "blog_art13_cat": "DRINKS & CULTURE",
+  "blog_art13_title": "Ecuadorian Fruit Juices You Should Try: From Maracuyá to Naranjilla",
+  "blog_art13_desc": "Discover Ecuadorian fruit juices like maracuyá, naranjilla, mora, and tamarind at El Ñaño Miami in Coral Gables, Florida."
 },
   es: {
   "menu_catalog_kicker": "EL ÑAÑO MIAMI",
@@ -1049,6 +1061,18 @@ window.I18N_DATA = {
   "blog_newsletter_placeholder": "Tu correo electrónico",
   "blog_newsletter_btn": "Suscríbete",
   "blog_newsletter_invalid": "Por favor ingresa una dirección de correo válida.",
-  "blog_newsletter_success": "¡Gracias por suscribirte a las historias gastronómicas de El Ñaño Miami!"
+  "blog_newsletter_success": "¡Gracias por suscribirte a las historias gastronómicas de El Ñaño Miami!",
+  "blog_art10_cat": "COCINA ECUATORIANA",
+  "blog_art10_title": "¿Qué Hace Diferente a la Comida Ecuatoriana de Otras Cocinas Latinoamericanas?",
+  "blog_art10_desc": "Descubre qué hace única a la comida ecuatoriana, desde mariscos y plátanos hasta platos tradicionales en El Ñaño Miami.",
+  "blog_art11_cat": "EXPERIENCIA CULINARIA",
+  "blog_art11_title": "¿Por Qué Elegir el Restaurante El Ñaño para una Cena Familiar en Coral Gables, Miami?",
+  "blog_art11_desc": "¿Planeas una cena familiar en Coral Gables? Descubre cocina casera ecuatoriana, mesas grupales y sabores tropicales en El Ñaño Miami.",
+  "blog_art12_cat": "COCINA ECUATORIANA",
+  "blog_art12_title": "¿Buscas un Restaurante Auténtico de Mariscos en Coral Gables? Esto Es lo Que Debes Probar",
+  "blog_art12_desc": "Explora ceviche ecuatoriano, encebollado, cazuela, encocado y mariscos a la parrilla en El Ñaño Miami en Coral Gables.",
+  "blog_art13_cat": "BEBIDAS Y CULTURA",
+  "blog_art13_title": "Jugos de Frutas Ecuatorianos Que Debes Probar: Del Maracuyá a la Naranjilla",
+  "blog_art13_desc": "Descubre jugos ecuatorianos como maracuyá, naranjilla, mora y tamarindo en El Ñaño Miami en Coral Gables, Florida."
 }
 };

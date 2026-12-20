@@ -544,6 +544,20 @@ body.blog-page::before {
   transform: scale(1.05);
 }
 
+.blog-card-media--centered {
+  aspect-ratio: auto;
+  height: auto;
+  background-color: transparent;
+}
+
+.blog-card-media--centered img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center center;
+  display: block;
+}
+
 .blog-card-body {
   padding: 24px 26px 28px;
   display: flex;
@@ -1361,6 +1375,19 @@ a.blog-card-cta {
   line-height: 1.18;
   color: var(--g-deep, #00271A);
   margin: 0;
+}
+
+.blog-article-figure {
+  margin: 0 0 28px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 60, 40, 0.12);
+}
+
+.blog-article-hero-img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .blog-article-content h2 {
