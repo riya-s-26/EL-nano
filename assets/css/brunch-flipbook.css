@@ -153,13 +153,26 @@
   inset: 0;
   z-index: 9999;
   background-color: var(--g-deep, #00271A);
-  padding: 20px 16px;
+  padding: 64px 16px 24px;
   margin-top: 0;
   border-top: none;
   overflow: auto;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.mc-brunch-section:fullscreen .mc-brunch-container,
+.mc-brunch-section.is-fs-fallback .mc-brunch-container {
+  width: 100%;
+  max-width: 1180px;
+  margin: auto 0;
+}
+
+.mc-brunch-section:fullscreen .mc-brunch-header,
+.mc-brunch-section.is-fs-fallback .mc-brunch-header {
+  margin-bottom: 16px;
 }
 
 .mc-brunch-section:fullscreen .mc-brunch-eyebrow,

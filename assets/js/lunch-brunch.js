@@ -94,7 +94,7 @@
       tabLunchBtn.setAttribute('aria-selected', 'false');
 
       heroEyebrow.textContent = '10AM–1PM · MIRACLE MILE';
-      heroTitle.textContent = 'Brunch';
+      heroTitle.textContent = isEs ? 'Desayuno tardío' : 'Brunch';
 
       if (heroDayWrap) heroDayWrap.style.display = 'none';
       if (heroTbdBadge) heroTbdBadge.style.display = 'inline-flex';
