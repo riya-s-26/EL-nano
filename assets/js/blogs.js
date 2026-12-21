@@ -14,12 +14,17 @@
   function initCategoryFilters() {
     var filterBtns = document.querySelectorAll('.blog-filter-btn');
     var filterableCards = document.querySelectorAll('[data-category]');
+    var blogGrid = document.querySelector('.blog-grid');
 
     if (!filterBtns.length) return;
 
     filterBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var filterVal = btn.getAttribute('data-filter') || 'all';
+
+        if (blogGrid) {
+          blogGrid.classList.toggle('blog-grid--all-stories', filterVal === 'all');
+        }
 
         filterBtns.forEach(function (b) {
           b.classList.remove('active');
@@ -69,8 +74,62 @@
     });
   }
 
+  function initCuisineEdgeExtensions() {
+    var containers = document.querySelectorAll('.blog-card-media--cuisine-extend');
+    if (!containers.length) return;
+
+    containers.forEach(function (container) {
+      var img = container.querySelector('img');
+      var canvas = container.querySelector('.blog-card-edge-canvas');
+      if (!img || !canvas) return;
+
+      function renderExtension() {
+        var W = img.naturalWidth;
+        var H = img.naturalHeight;
+        if (!W || !H) return;
+
+        var targetW = 800;
+        var targetH = 534;
+        canvas.width = targetW;
+        canvas.height = targetH;
+
+        var ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        var drawW = targetH * (W / H);
+        var sideW = (targetW - drawW) / 2;
+        if (sideW <= 0) return;
+
+        var srcSideW = Math.min(W, W * (sideW / drawW));
+
+        ctx.clearRect(0, 0, targetW, targetH);
+
+        // Seamless mirrored left extension (subpixel overlap under centered img)
+        ctx.save();
+        ctx.translate(sideW + 2, 0);
+        ctx.scale(-1, 1);
+        ctx.drawImage(img, 0, 0, srcSideW, H, 0, 0, sideW + 2, targetH);
+        ctx.restore();
+
+        // Seamless mirrored right extension
+        ctx.save();
+        ctx.translate(targetW, 0);
+        ctx.scale(-1, 1);
+        ctx.drawImage(img, W - srcSideW, 0, srcSideW, H, 0, 0, sideW + 2, targetH);
+        ctx.restore();
+      }
+
+      if (img.complete && img.naturalWidth) {
+        renderExtension();
+      } else {
+        img.addEventListener('load', renderExtension);
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initCategoryFilters();
     initNewsletterForm();
+    initCuisineEdgeExtensions();
   });
 })();
