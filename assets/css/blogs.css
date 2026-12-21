@@ -275,6 +275,21 @@ body.blog-page::before {
   display: block;
 }
 
+.blog-hero-photo-wrap {
+  width: 100%;
+  max-width: 620px;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 22px 55px rgba(0, 39, 26, 0.22);
+}
+
+.blog-hero-photo-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
 /* ──────────────────────────────────────────────────────────────────────────
    SECTION 2 — FEATURED STORY BANNER
    ────────────────────────────────────────────────────────────────────────── */
