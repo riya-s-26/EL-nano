@@ -720,17 +720,31 @@ body.blog-page::before {
   height: auto;
   min-height: 0;
   aspect-ratio: auto;
+  overflow: hidden;
   padding: 0;
   margin: 0;
+  background-color: transparent;
 }
 
 .blog-grid--all-stories .blog-card-media--no-crop img,
 .blog-card-media--no-crop img {
+  display: block;
   width: 100%;
   height: auto;
   object-fit: contain;
-  object-position: center center;
-  display: block;
+  object-position: center top;
+}
+
+.blog-card--natural-flow .blog-card-body {
+  flex-grow: 0;
+}
+
+.blog-card--natural-flow .blog-card-desc {
+  flex-grow: 0;
+}
+
+.blog-card--natural-flow .blog-card-cta {
+  margin-top: 0;
 }
 
 .blog-card-body {
