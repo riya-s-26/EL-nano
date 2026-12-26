@@ -747,6 +747,36 @@ body.blog-page::before {
   margin-top: 0;
 }
 
+.blog-grid:not(.blog-grid--all-stories) .blog-card-media--drinks-match {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2048 / 1152;
+  overflow: hidden;
+}
+
+.blog-grid:not(.blog-grid--all-stories) .blog-card-media--drinks-match img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+.blog-grid:not(.blog-grid--all-stories) .blog-card-media--cuisine-16x9 {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2048 / 1152;
+  overflow: hidden;
+}
+
+.blog-grid:not(.blog-grid--all-stories) .blog-card-media--cuisine-16x9 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
 .blog-card-body {
   padding: 24px 26px 28px;
   display: flex;
