@@ -554,9 +554,6 @@ window.I18N_DATA = {
   "blog_art19_cat": "DINING EXPERIENCE",
   "blog_art19_title": "Exploring Miracle Mile in Coral Gables? Make Ecuadorian Cuisine Part of Your Day",
   "blog_art19_desc": "Spending a day on Miracle Mile in Coral Gables? Follow our hour-by-hour plan for shops, museums, theater and an Ecuadorian lunch or dinner along the way.",
-  "blog_art20_cat": "DINING EXPERIENCE",
-  "blog_art20_title": "What to Eat in Coral Gables Before or After a Visit to the Venetian Pool",
-  "blog_art20_desc": "Visiting the Venetian Pool? See what to eat in Coral Gables before or after your swim, with timing tips, family picks and fresh Ecuadorian ceviche nearby.",
   "blog_art21_cat": "ECUADORIAN CUISINE",
   "blog_art21_title": "Ecuadorian Coastal Cuisine in Miami: Discover the Flavors of Manabí in Coral Gables",
   "blog_art21_desc": "Discover Ecuadorian coastal cuisine in Miami. Taste Manabí-style ceviche jipijapa, plantain and peanut cazuela and more on Miracle Mile in Coral Gables."
@@ -1124,9 +1121,6 @@ window.I18N_DATA = {
   "blog_art19_cat": "EXPERIENCIA CULINARIA",
   "blog_art19_title": "¿Exploras Miracle Mile en Coral Gables? Incluye la cocina ecuatoriana en tu día",
   "blog_art19_desc": "¿Pasas el día en Miracle Mile en Coral Gables? Sigue nuestro plan por horas entre tiendas, museos, teatro y un almuerzo o cena ecuatoriana en el camino.",
-  "blog_art20_cat": "EXPERIENCIA CULINARIA",
-  "blog_art20_title": "Qué comer en Coral Gables antes o después de visitar Venetian Pool",
-  "blog_art20_desc": "¿Visitas Venetian Pool? Descubre qué comer en Coral Gables antes o después de nadar, con consejos de horarios, opciones familiares y ceviche ecuatoriano fresco muy cerca.",
   "blog_art21_cat": "COCINA ECUATORIANA",
   "blog_art21_title": "Cocina costera ecuatoriana en Miami: descubre los sabores de Manabí en Coral Gables",
   "blog_art21_desc": "Descubre la cocina costera ecuatoriana en Miami. Prueba el ceviche jipijapa al estilo de Manabí, la cazuela de plátano y maní y más en Miracle Mile en Coral Gables."
