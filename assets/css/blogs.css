@@ -1609,6 +1609,22 @@ a.blog-card-cta {
   display: block;
 }
 
+.blog-article-figure--portrait {
+  display: flex;
+  justify-content: center;
+  background-color: transparent;
+  border: none;
+}
+
+.blog-article-figure--portrait .blog-article-hero-img {
+  width: auto;
+  max-width: 100%;
+  max-height: 75vh;
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 60, 40, 0.12);
+}
+
 .blog-article-content h2 {
   font-family: var(--font-display, "Paytone One", sans-serif);
   font-size: clamp(1.35rem, 2.4vw, 1.7rem);
