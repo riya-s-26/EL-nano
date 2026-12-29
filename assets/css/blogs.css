@@ -777,6 +777,33 @@ body.blog-page::before {
   display: block;
 }
 
+.blog-grid--all-stories .blog-card-media--square-cover,
+.blog-card-media--square-cover {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: transparent;
+}
+
+.blog-grid--all-stories .blog-card-media--square-cover img,
+.blog-card-media--square-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.blog-grid--all-stories .blog-card-media--focus-brunch img,
+.blog-card-media--focus-brunch img {
+  object-position: center 65%;
+}
+
+.blog-grid--all-stories .blog-card-media--focus-churrasco img,
+.blog-card-media--focus-churrasco img {
+  object-position: center 75%;
+}
+
 .blog-card-body {
   padding: 24px 26px 28px;
   display: flex;
