@@ -250,6 +250,9 @@
         var key = el.getAttribute('data-i18n-placeholder');
         if (dict[key] !== undefined) {
           el.setAttribute('placeholder', dict[key]);
+          if (el.hasAttribute('aria-label')) {
+            el.setAttribute('aria-label', dict[key]);
+          }
         }
       });
     }
