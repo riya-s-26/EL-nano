@@ -847,6 +847,15 @@ body.blog-page::before {
   flex-grow: 1;
 }
 
+.blog-card-date {
+  font-family: var(--font-body, "Lexend", sans-serif);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #5A6E63;
+  margin: 0 0 10px 0;
+}
+
 .blog-card-cta {
   display: inline-flex;
   align-items: center;
